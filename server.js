@@ -75,7 +75,44 @@ MongoClient.connect(db, (err, db) => {
     }));
 
     // Enable session management using express middleware
-    app.use(session({
+app.use(session({
+    secret: cookieSecret,
+    saveUninitialized: true,
+    resave: true,
+    cookie: {
+        httpOnly: true
+    }
+}));
+    secret: cookieSecret,
+    saveUninitialized: true,
+    resave: true,
+    cookie: {
+        httpOnly: true,
+        secure: true,
+        maxAge: 24 * 60 * 60 * 1000 // expires in 1 day
+    }
+}));
+    secret: cookieSecret,
+    saveUninitialized: true,
+    resave: true,
+    cookie: {
+        httpOnly: true,
+        secure: true
+    }
+}));
+    genid: (req) => {
+        return genuuid() // use UUIDs for session IDs
+    },
+    secret: cookieSecret,
+    saveUninitialized: true,
+    resave: true,
+    name: 'customSessionId', // changed default session cookie name
+    cookie: {
+        httpOnly: true,
+        secure: true, // enable secure cookie when using HTTPS
+        maxAge: 24 * 60 * 60 * 1000 // set max age to 1 day
+    }
+}));
         // genid: (req) => {
         //    return genuuid() // use UUIDs for session IDs
         //},
